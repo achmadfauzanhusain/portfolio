@@ -99,6 +99,7 @@ const RESEARCH = [
     ["Bitcoin", "/investment-research/bitcoin"],
     ["AMD", "/investment-research/amd"],
     ["Tempus AI", "/investment-research/tempus-ai"],
+    ["Ethereum", "/investment-research/ethereum"],
 ]
 
 const LinkedInIcon = ({ className = "" }) => (
