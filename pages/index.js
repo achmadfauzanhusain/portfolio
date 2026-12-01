@@ -97,6 +97,7 @@ const MATH = ["Math Basic", "Geometry", "Intermediate Algebra", "Math Logic", "D
 
 const RESEARCH = [
     ["Bitcoin", "/investment-research/bitcoin"],
+    ["AMD", "/investment-research/amd"],
     ["Tempus AI", "/investment-research/tempus-ai"],
 ]
 
