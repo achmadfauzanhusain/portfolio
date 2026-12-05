@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import Link from "next/link"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -410,12 +411,12 @@ const Home = () => {
                         Fullstack Web3 Javascript Developer and Interested About Cryptography Mathematics.
                     </p>
                     <div data-hero className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-10">
-                        <a href="#projects" className={`rounded-full bg-white px-6 py-3 text-sm font-medium text-[#1A6DE0] transition hover:bg-sky-100 md:px-7 ${focus}`}>
+                        <Link href="#projects" className={`rounded-full bg-white px-6 py-3 text-sm font-medium text-[#1A6DE0] transition hover:bg-sky-100 md:px-7 ${focus}`}>
                             See my projects
-                        </a>
-                        <a href="/blog" className={`rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-[#1A6DE0] md:px-7 ${focus}`}>
+                        </Link>
+                        <Link href="/blog" className={`rounded-full border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-[#1A6DE0] md:px-7 ${focus}`}>
                             Read my bio
-                        </a>
+                        </Link>
                     </div>
                 </div>
 
@@ -604,25 +605,15 @@ const Home = () => {
             </section>
 
             {/* Managed Capital */}
-            {/* <section id="trading" className="mx-auto max-w-4xl scroll-mt-16 px-5 pb-20 md:px-6 md:pb-32">
-                <h2 data-heading className="text-3xl font-serif-display font-normal sm:text-4xl md:text-5xl">Managed Capital</h2>
+            <section id="trading" className="mx-auto max-w-4xl scroll-mt-16 px-5 pb-20 md:px-6 md:pb-32">
+                <h2 data-heading className="text-3xl font-serif-display font-normal sm:text-4xl md:text-5xl">Portfolio Investment</h2>
                 <p className="mt-4 text-base text-[#D4E4FC] md:mt-5 md:text-lg">
                     I manage my own funds and actively trade them in US tech stocks.
                 </p>
-                <div data-reveal className="mt-8 rounded-2xl border border-white/25 bg-white/10 p-6 md:p-10">
-                    <p className="text-xs text-[#A9C8F6] md:text-sm">Capital under management - Fauzan Husain</p>
-                    <p className="mt-2 text-4xl font-serif-display font-normal sm:text-5xl md:text-6xl">
-                        ${fmt(FUND_USD, "USD")}+
-                    </p>
-                    <p className="mt-2 text-xs text-[#A9C8F6] md:text-sm">
-                        ≈ Rp{fmt(FUND_USD * USD_IDR, "IDR")} (kurs ± Rp{fmt(USD_IDR, "IDR")}/USD)
-                    </p>
-                    <div className="mt-6 flex flex-wrap gap-3 border-t border-white/20 pt-6">
-                        <span className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm text-[#F2F7FF]">Market: US Tech Stocks</span>
-                        <span className="rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm text-[#F2F7FF]">Style: Position Trading</span>
-                    </div>
-                </div>
-            </section> */}
+                <Link href="/capital" className={`rounded-full inline-block mt-8 border border-white/40 px-6 py-3 text-sm font-medium text-white transition hover:bg-white hover:text-[#1A6DE0] md:px-7 ${focus}`}>
+                    Return on Trade
+                </Link>
+            </section>
 
             {/* CTA */}
             <section className="px-5 pb-20 text-center md:px-6 md:pb-32">
