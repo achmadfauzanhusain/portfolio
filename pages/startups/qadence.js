@@ -28,6 +28,41 @@ const AT_RISK = [
     ['BLS', 'Used in blockchain networks'],
 ]
 
+const ACCESS_PROBLEMS = [
+    ['Hard to get in', 'In many countries, only wealthy or officially approved investors can join early rounds. Venture funds also ask for big, long-term commitments.'],
+    ['Gains go to a few', 'When a startup grows, most of the value goes to a small group. The early users and supporters get nothing.'],
+    ['Hard to judge the technology', 'In quantum-safe security, even willing investors struggle to tell which startups have solid technology.'],
+]
+
+const ACCESS_FIXES = [
+    ['A low entry point', 'Join with a small amount of tokens, without needing a venture-fund network or large savings.'],
+    ['Experts do the technical checking', 'Our expert panel reviews the technology, so you can take part with more confidence.'],
+    ['Open books', 'Where the money goes, which goals were met, and the results can all be checked publicly. Traditional funds keep this private.'],
+    ['You take part, not just pay in', 'Members vote, can hand their vote to someone they trust, and share in the results.'],
+]
+
+const FUNDING_GAP = [
+    ['Early-stage investing is closed', 'In many countries, only accredited investors, or people with big networks and big money, can take part.'],
+    ['Venture funds ask for a lot', 'They usually want large, long-term commitments, so ordinary people have almost no way in.'],
+    ['Early supporters miss out', 'The value a startup creates goes mostly to a few investors, not the community that used and backed it first.'],
+    ['Quantum-safe security is hard to judge', 'Even investors who can get in struggle to tell good cryptography from bad, and the startups lack early funding and expert help.'],
+]
+
+const DIFFERENT = [
+    ['Experts judge every project', 'A panel of cryptographers and security engineers checks the technical side, so members do not have to be experts to take part with confidence.'],
+    ['A low barrier to join', 'Members take part with tokens in small amounts, with no need for a venture-fund network or big money.'],
+    ['You take part, not just pay', 'Members vote, hand their vote to someone they trust, and share in the results.'],
+    ['Everything is open to check', 'Spending, goals, and results can be verified publicly on the blockchain.'],
+    ['Help after we invest', 'Funded startups get independent safety checks, introductions, and help reaching customers.'],
+    ['Open source encouraged', 'We encourage funded teams to publish their core code so the community can inspect it.'],
+]
+
+const WHY_NOW = [
+    'Official quantum-safe standards now exist, set by the US standards agency NIST.',
+    'Rules and pressure to switch over are starting to appear.',
+    'Blockchains face a direct risk from the locks they use today.',
+]
+
 const FOCUS = [
     { id: 'chains', tab: 'Safer blockchains', title: 'Help blockchains survive quantum computers', desc: 'Today’s blockchains rely on locks that quantum computers could one day pick. We fund teams building stronger ones.', items: ['Blockchain networks', 'Crypto wallets', 'Bridges between chains', 'Privacy proofs'] },
     { id: 'tools', tab: 'Core security tools', title: 'The building blocks everyone relies on', desc: 'Software libraries, secure hardware that guards keys, and tools that let a company swap its security lock without rebuilding everything.', items: ['Software libraries', 'Secure key hardware', 'Online identity systems', 'Easy-to-swap security'] },
@@ -44,7 +79,7 @@ const STEPS = [
 ]
 
 const JOURNEYS = {
-    member: ['Connect your crypto wallet, then buy or lock up tokens. Tokens give you a vote.', 'Browse proposals: summary, team, the expert panel’s opinion, and goals.', 'Vote yourself, or hand your vote to someone you trust.', 'Follow your portfolio live: money paid out, progress, and results.', 'Collect your share of profits when a startup is sold or earns revenue.'],
+    member: ['Connect your crypto wallet, then buy or lock up tokens. Tokens give you a vote.', 'Browse proposals: summary, team, the expert panel’s opinion, and goals.', 'Vote yourself, or hand your vote to someone you trust.', 'Follow your portfolio live: money paid out, progress, and results.', 'Claim your share of any profits when a startup is sold or earns revenue.'],
     startup: ['Send us your proposal and technical documents.', 'Pass the expert panel’s review, then a vote by members.', 'Receive money in stages as each goal is confirmed, plus safety checks and introductions.'],
 }
 
@@ -79,11 +114,12 @@ const RETURNS = [
 ]
 
 const PENDING = [
-    'How much the fund holds, and how much each startup receives',
+    'How much the fund holds, how much each startup receives, and the minimum amount to join',
     'Who is on the expert panel and the founding team',
     'How many days from application to decision, and to first payment',
     'Who confirms that a goal was reached, and how expert opinion is weighed against votes',
-    'Where we are legally based (tokens that share profits need a lawyer’s review)',
+    'Whether members need to verify their identity',
+    'Where we are legally based, and who is allowed to join (tokens that share profits need a lawyer’s review)',
     'Whether our blockchain already supports quantum-safe signatures',
 ]
 
@@ -91,6 +127,8 @@ const FAQ = [
     ['Can one person take the fund’s money?', 'No. Payments need approval from several independent people, and large ones wait 2 to 3 days so the community can review them.'],
     ['Is the expert review the same as a code safety check?', 'No. The panel judges the idea and team before we invest. Code checks are done separately by outside experts.'],
     ['How do you stop big holders from controlling everything?', 'Decisions mix member votes, the expert panel’s opinion, and vote handover. A minimum number of votes is required, and we defend against vote-buying tricks.'],
+    ['Can anyone join?', 'Members join with tokens in small amounts. Who is allowed to buy them depends on the laws of each country, and we are still getting legal advice on this.'],
+    ['Are returns guaranteed?', 'No. Early-stage investing is risky, many startups fail, and you can lose what you put in.'],
     ['How do startups receive money?', 'In stages, each time a goal is confirmed. Spending limits mean one failed startup cannot empty the fund.'],
 ]
 
@@ -358,7 +396,7 @@ export default function Qadence() {
                         ))}
                     </h1>
                     <p data-hero-fade className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400 md:text-xl">
-                        Qadence is a community-run fund that backs startups building security that quantum computers cannot break.
+                        Qadence is a community fund for quantum-safe security. Technical experts review every project, and members who put in small amounts help fund it, vote on it, and share in the results.
                     </p>
                     <div data-hero-fade className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                         <a href="#problem" className="w-full rounded-full bg-indigo-500 px-8 py-3.5 font-medium text-white transition-colors hover:bg-indigo-400 sm:w-auto">Why it matters</a>
@@ -389,6 +427,45 @@ export default function Qadence() {
                         </ul>
                         <p className="mt-4 text-sm text-slate-400">Safer locks already exist, but the startups building them lack early funding and experts who can judge their quality.</p>
                     </Card>
+                </div>
+            </Section>
+
+            <Section id="access" title="Early-stage investing is closed to most people" desc="Backing young companies has mostly been open to wealthy investors and people with the right connections. That leaves out the community that uses these products first.">
+                <div className="grid gap-5 md:grid-cols-3">
+                    {ACCESS_PROBLEMS.map(([t, d]) => (
+                        <Card key={t}><h3 className="text-xl font-medium text-white">{t}</h3><p className="mt-2 text-slate-400">{d}</p></Card>
+                    ))}
+                </div>
+                <h3 data-reveal className="mt-14 text-2xl font-medium text-white md:text-3xl">How we open the door</h3>
+                <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                    {ACCESS_FIXES.map(([t, d]) => (
+                        <Card key={t}>
+                            <div className="flex items-start gap-3">
+                                <Check className="mt-1 h-4 w-4 shrink-0 text-indigo-400" />
+                                <div><h4 className="font-medium text-white">{t}</h4><p className="mt-2 text-sm leading-relaxed text-slate-400">{d}</p></div>
+                            </div>
+                        </Card>
+                    ))}
+                </div>
+                <Card className="mt-5 border-indigo-400/20 bg-indigo-500/[0.06]">
+                    <p className="text-lg leading-relaxed text-white">We open early-stage investing to everyone, so anyone can help fund and share in the growth of tomorrow’s digital security.</p>
+                    <p className="mt-3 text-sm text-slate-400">Who can take part depends on the laws where you live. We are still finalizing these details.</p>
+                </Card>
+            </Section>
+
+            <Section id="access" title="The other half: who gets to fund the fix" desc="Quantum-safe security needs money and expert judgment. Both are hard to find for early-stage teams, and hard for ordinary people to reach.">
+                <div className="grid gap-5 sm:grid-cols-2">
+                    {FUNDING_GAP.map(([t, d]) => (
+                        <Card key={t}><h3 className="font-medium text-white">{t}</h3><p className="mt-2 text-sm leading-relaxed text-slate-400">{d}</p></Card>
+                    ))}
+                </div>
+            </Section>
+
+            <Section id="solution" title="Community money, checked by experts" desc="Six things that make our fund different.">
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {DIFFERENT.map(([t, d]) => (
+                        <Card key={t}><h3 className="font-medium text-white">{t}</h3><p className="mt-2 text-sm leading-relaxed text-slate-400">{d}</p></Card>
+                    ))}
                 </div>
             </Section>
 
@@ -482,13 +559,24 @@ export default function Qadence() {
                 </div>
             </Section>
 
-            <Section id="revenue" title="Where returns come from" desc="Three ways the fund earns money, which flows back to the community.">
+            <Section id="revenue" title="Where returns come from" desc="Three ways the fund can earn money. Any share for members depends on how the startups do.">
                 <div className="grid gap-5 md:grid-cols-3">
                     {RETURNS.map(([t, d]) => (
                         <Card key={t}><h3 className="text-xl font-medium text-white">{t}</h3><p className="mt-2 text-slate-400">{d}</p></Card>
                     ))}
                 </div>
             </Section>
+
+            <section className="mx-auto w-full max-w-6xl px-5 pb-20">
+                <div data-reveal className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-indigo-600/25 via-white/[0.02] to-transparent p-8 md:p-14">
+                    <h2 className="max-w-2xl text-3xl font-medium leading-tight tracking-tight text-white md:text-5xl">Why now</h2>
+                    <div className="mt-8 grid gap-6 md:grid-cols-3">
+                        {WHY_NOW.map((t) => (
+                            <p key={t} className="flex gap-3 leading-relaxed text-slate-300"><Check className="mt-1 h-4 w-4 shrink-0 text-indigo-300" /> {t}</p>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             <Section id="announced" title="Still to be announced" desc="Some details are not final. We would rather say so than guess.">
                 <ul className="grid gap-3 md:grid-cols-2">
@@ -536,7 +624,7 @@ export default function Qadence() {
                     <p className="text-sm text-slate-500">© 2026 Qadence</p>
                 </div>
                 <p className="mx-auto mt-6 max-w-6xl text-center text-xs text-slate-600 md:text-left">
-                    This page is not financial or legal advice. Tokens that share profits need review by a lawyer in the relevant country.
+                    This page is not financial or legal advice. Early-stage investing is risky and returns are not guaranteed. Who may join depends on local law, and tokens that share profits need review by a lawyer in the relevant country.
                 </p>
             </footer>
         </main>
